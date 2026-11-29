@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """TOC-proof SEC Note Splitter, Addition + SILENT DELETION Diff Engine,
-and Counterparty / Off-Balance-Sheet Signal Extractor for Kukulobo v2.0.
+and Counterparty / Off-Balance-Sheet Signal Extractor for Kukulobo.
 """
 import difflib
 import re

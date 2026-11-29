@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compounding Forensic Ledger (SQLite WAL + FTS5) for Kukulobo v2.0."""
+"""Compounding Forensic Ledger (SQLite WAL + FTS5) for Kukulobo."""
 import hashlib
 import json
 import sqlite3

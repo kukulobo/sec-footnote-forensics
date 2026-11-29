@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tier-1 Local Model Triage Adapter for Kukulobo v2.0.
+"""Tier-1 Local Model Triage Adapter for Kukulobo.
 Priority order:
   1. LM Studio Local Server (OpenAI-compatible http://localhost:1234/v1) — ideal for Apple Silicon MLX/GGUF
      (e.g., Ornith 1.5 9B daytime / Qwen3.8-27B overnight)

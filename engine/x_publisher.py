@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pure-Python OAuth 1.0a X API v2 Auto-Publisher for Kukulobo v2.0.
+"""Pure-Python OAuth 1.0a X API v2 Auto-Publisher for Kukulobo.
 Defaults strictly to SHADOW MODE (KUKULOBO_AUTO_PUBLISH=false) until flipped explicitly.
 Supports single posts, threaded replies, optional media upload, daily caps, and duplicate accession locks.
 """

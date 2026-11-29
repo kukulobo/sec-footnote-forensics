@@ -6,6 +6,10 @@
   "allowed_exchanges": ["NYSE", "Nasdaq", "NYSE American"],
   "forms_watched": ["10-K", "10-Q", "10-K/A", "10-Q/A", "8-K", "NT 10-K", "NT 10-Q"],
   "eight_k_high_risk_items": ["1.02", "2.04", "2.06", "4.01", "4.02", "5.02"],
+  "ai_tech_sics": ["3571", "3572", "3576", "3577", "3674", "7370", "7371", "7372", "7373", "7374"],
+  "mining_sics": ["1000", "1040", "1041", "1044", "1021", "1090"],
+  "mining_include_keywords": ["gold", "silver", "copper", "precious metal", "royalty", "streaming"],
+  "mining_exclude_keywords": ["coal", "iron ore", "steel", "lithium", "potash", "phosphate", "uranium", "aggregates"],
   "exclude_tickers": [],
   "exclude_ciks": [],
   "autonomy": {

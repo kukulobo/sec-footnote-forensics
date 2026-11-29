@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Cross-Statement XBRL Auditor for Kukulobo v2.0.
+"""Deterministic Cross-Statement XBRL Auditor for Kukulobo.
 Computes OCF/NI quality, Negative FCF burn, AR vs. Revenue, Inventory vs. Revenue,
 and Silent Prior-Period Revisions directly from SEC companyfacts.json.
 """

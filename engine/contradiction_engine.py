@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-Registry Contradiction Engine for Kukulobo v2.0 (Wedge #2).
+"""Multi-Registry Contradiction Engine for Kukulobo (Wedge #2).
 Cross-examines primary sources against each other to surface verifiable contradictions:
   1. SEC MD&A / Prior-Quarter Claims vs. Current Footnotes (Silent Deletions & Caveat Blocks)
   2. SEC Bank Disclosures vs. Official FDIC Call Reports (banks.data.fdic.gov)

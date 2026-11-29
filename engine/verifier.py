@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""3-Stage Adversarial Verification Harness for Kukulobo v2.0.
+"""3-Stage Adversarial Verification Harness for Kukulobo.
 Gate 1: Deterministic Raw-Filing Verifier (exact quote match, compliance, char limit, exclusions).
 Gate 2: Rival Skeptic Agent ("Short-Seller / Auditor Red-Team") schema & runner.
 Gate 3: Confidence-Gated Autonomy Router (SHADOW_LOG / AUTO_PUBLISH / APPROVAL_QUEUE / QUARANTINE).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Event-driven EDGAR Poller for Kukulobo v2.0.
+"""Event-driven EDGAR Poller for Kukulobo.
 Watches live 10-K, 10-Q, 10-K/A, 10-Q/A, 8-K (high-risk items 1.02/2.04/2.06/4.01/4.02/5.02),
 and NT 10-K / NT 10-Q late-filing notices via SEC EDGAR fair-access endpoints.
 """
@@ -134,7 +134,7 @@ def sync_company_submissions(cik, ticker, ledger, max_10q=2, max_10k=1, download
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description="Kukulobo v2.0 Event-Driven EDGAR Poller")
+    ap = argparse.ArgumentParser(description="Kukulobo Event-Driven EDGAR Poller")
     ap.add_argument("--once", action="store_true", help="Poll live EDGAR Atom feed once and print events")
     ap.add_argument("--daemon", action="store_true", help="Poll continuously on configured interval")
     args = ap.parse_args()
