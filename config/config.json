@@ -1,6 +1,6 @@
 {
-  "project_name": "Kukulobo SEC Footnote Machine",
-  "version": "2.0.0",
+  "project_name": "Kukulobo SEC Footnote Forensics",
+  "version": "0.1.0",
   "sec_user_agent": "KukuloboForensics research@kukulobo.example",
   "poll_interval_seconds": 300,
   "allowed_exchanges": ["NYSE", "Nasdaq", "NYSE American"],
