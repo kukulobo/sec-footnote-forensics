@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from db.ledger import load_runtime_config
+from engine.local_triage import lmstudio_chat_json
 from engine.note_diff import html_to_clean_lines
 
 BANNED_TERMS = [
@@ -109,10 +110,22 @@ def build_skeptic_prompt(evidence_packet, raw_excerpt):
 
 
 def run_skeptic_review(evidence_packet, raw_excerpt, precomputed_verdict=None):
-    """Run Rival Skeptic via precomputed frontier review, local Ollama, or strict conservative fallback."""
+    """Run Rival Skeptic via precomputed frontier review, LM Studio (e.g. Muse Glimmer 30B), Ollama, or safe cap."""
     if precomputed_verdict:
         return precomputed_verdict
 
+    prompt = build_skeptic_prompt(evidence_packet, raw_excerpt)
+
+    # 1. Try LM Studio local server first (supports independent cross-family skeptic via LOCAL_SKEPTIC_MODEL)
+    skeptic_mdl = os.getenv("LOCAL_SKEPTIC_MODEL", "")
+    try:
+        lm_res = lmstudio_chat_json(prompt, model=skeptic_mdl, timeout=90)
+        if lm_res and lm_res.get("verdict") in ("APPROVE", "REVISE", "KILL"):
+            return lm_res
+    except Exception:
+        pass
+
+    # 2. Try Ollama fallback
     base = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
     mdl = os.getenv("OLLAMA_MODEL", "qwen2.5:14b")
     try:
@@ -120,7 +133,7 @@ def run_skeptic_review(evidence_packet, raw_excerpt, precomputed_verdict=None):
             if r.status == 200:
                 payload = json.dumps({
                     "model": mdl,
-                    "prompt": build_skeptic_prompt(evidence_packet, raw_excerpt),
+                    "prompt": prompt,
                     "stream": False,
                     "format": "json",
                 }).encode("utf-8")
@@ -133,7 +146,7 @@ def run_skeptic_review(evidence_packet, raw_excerpt, precomputed_verdict=None):
     except Exception:
         pass
 
-    # If no LLM skeptic is connected, NEVER auto-approve blindly — route to APPROVAL_QUEUE with 75 cap
+    # 3. If no LLM skeptic is connected, NEVER auto-approve blindly — route to APPROVAL_QUEUE with 75 cap
     return {
         "verdict": "APPROVE",
         "confidence": 75,
