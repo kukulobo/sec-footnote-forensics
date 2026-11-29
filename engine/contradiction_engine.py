@@ -23,7 +23,7 @@ def fetch_fdic_bank_metrics(cert_number, limit=8):
         "https://banks.data.fdic.gov/api/financials?filters=CERT:%s&fields=%s"
         "&sort_by=REPDTE&sort_order=DESC&limit=%d" % (str(cert_number), fields, int(limit))
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "KukuloboForensics research@kukulobo.example"})
+    req = urllib.request.Request(url, headers={"User-Agent": "KukuloboForensics research@kukulobo.com"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         raw = json.loads(resp.read().decode("utf-8"))
     return [row.get("data", {}) for row in raw.get("data", [])]
@@ -103,7 +103,7 @@ def query_courtlistener_dockets(company_name, filed_after="2026-01-01", limit=5)
         "https://www.courtlistener.com/api/rest/v4/search/?q=%s&type=r&filed_after=%s&order_by=dateFiled+desc"
         % (q, filed_after)
     )
-    req = urllib.request.Request(url, headers={"User-Agent": "KukuloboForensics research@kukulobo.example"})
+    req = urllib.request.Request(url, headers={"User-Agent": "KukuloboForensics research@kukulobo.com"})
     with urllib.request.urlopen(req, timeout=20) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     results = []
