@@ -1,0 +1,15 @@
+# Secrets & Private Runtime Config (NEVER COMMIT)
+.env
+config/local_exclude.json
+
+# Raw filing caches & large transient artifacts
+data/raw_filings/
+data/tmp/
+*.db-wal
+*.db-shm
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+*.log

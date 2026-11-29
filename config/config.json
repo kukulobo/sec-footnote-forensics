@@ -1,0 +1,25 @@
+{
+  "project_name": "Kukulobo SEC Footnote Machine",
+  "version": "2.0.0",
+  "sec_user_agent": "KukuloboForensics research@kukulobo.example",
+  "poll_interval_seconds": 300,
+  "allowed_exchanges": ["NYSE", "Nasdaq", "NYSE American"],
+  "forms_watched": ["10-K", "10-Q", "10-K/A", "10-Q/A", "8-K", "NT 10-K", "NT 10-Q"],
+  "eight_k_high_risk_items": ["1.02", "2.04", "2.06", "4.01", "4.02", "5.02"],
+  "exclude_tickers": [],
+  "exclude_ciks": [],
+  "autonomy": {
+    "shadow_mode_default": true,
+    "min_auto_publish_confidence": 90,
+    "min_queue_confidence": 70,
+    "max_daily_posts": 4,
+    "require_skeptic_approve": true,
+    "require_deterministic_pass": true
+  },
+  "xbrl_thresholds": {
+    "ocf_to_ni_low": 0.70,
+    "ar_vs_rev_gap_pct": 25.0,
+    "inv_vs_rev_gap_pct": 20.0,
+    "prior_revision_pct": 2.0
+  }
+}
