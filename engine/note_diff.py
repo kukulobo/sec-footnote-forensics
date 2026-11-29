@@ -49,20 +49,32 @@ def html_to_clean_lines(path):
 
 
 def split_notes_toc_proof(lines):
-    """Locate sequential Note 1 -> Note 2 headings OUTSIDE the TOC (skipping first 80 lines)."""
-    note_pat = re.compile(r"^(?:NOTE|Note)\s+(\d{1,2})\s*[\.\-—:]\s*(.{3,90})$")
-    candidates = []
+    """Locate sequential Note 1 -> Note 2 headings OUTSIDE the TOC (handles both 'Note 1 - Title' and '1. Title')."""
+    note_pat_named = re.compile(r"^(?:NOTE|Note)\s+(\d{1,2})\s*[\.\-—:]\s*(.{3,90})$")
+    note_pat_num = re.compile(r"^(\d{1,2})\.\s+([A-Z][A-Za-z0-9,\-&'’/\s]{3,85})$")
+    note_pat_split = re.compile(r"^(\d{1,2})\.$")
+
+    # Find start of Notes section if present, else skip TOC (lines 0..80)
+    notes_anchor = 80
     for idx, ln in enumerate(lines):
-        if idx < 80:
-            continue
-        m = note_pat.match(ln)
+        if idx > 120 and re.search(r"NOTES TO (?:UNAUDITED )?(?:CONDENSED )?CONSOLIDATED FINANCIAL STATEMENTS", ln, re.I):
+            notes_anchor = idx
+            break
+
+    candidates = []
+    for idx in range(notes_anchor, len(lines)):
+        ln = lines[idx]
+        m = note_pat_named.match(ln) or note_pat_num.match(ln)
         if m:
             num = int(m.group(1))
             title = m.group(2).strip(" |")
-            # Exclude lines that look like TOC rows with trailing page numbers
-            if re.search(r"\|\s*\d+\s*$", title):
+            if re.search(r"\|\s*\d+\s*$", title) or re.match(r"^(Item|Part|Page)\b", title, re.I):
                 continue
             candidates.append((idx, num, title))
+        elif note_pat_split.match(ln) and idx + 1 < len(lines):
+            nxt = lines[idx + 1].strip()
+            if 4 <= len(nxt) <= 85 and nxt[0].isupper() and "|" not in nxt and not re.match(r"^(Item|Part|Table)\b", nxt, re.I):
+                candidates.append((idx, int(ln[:-1]), nxt))
 
     # Find first anchor where Note 1 is followed later by Note 2
     start_i = None

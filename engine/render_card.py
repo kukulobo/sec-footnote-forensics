@@ -150,6 +150,8 @@ def render_evidence_card(card_spec, out_png_path):
             "--headless=new",
             "--disable-gpu",
             "--no-sandbox",
+            "--disable-crash-reporter",
+            "--user-data-dir=/tmp/kukulobo-chrome-profile",
             "--hide-scrollbars",
             "--window-size=1200,675",
             "--force-device-scale-factor=2",
